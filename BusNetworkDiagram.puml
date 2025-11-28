@@ -1,0 +1,35 @@
+﻿
+@startuml
+
+class BusNetwork {
+  - stops : List<BusStop>
+  - services : List<Service>
+  + addStop(BusStop)
+  + addRoute(Service)
+  + toString()
+}
+
+class Service {
+  - serviceID : String
+  - operator : String
+  - destination : String
+  - stops : List<BusStop>
+  + addStop(BusStop)
+  + toString()
+}
+
+class BusStop {
+  - id : String
+  - name : String
+  - latitude : double
+  - longitude : double
+  - passengers : int
+  + board()
+  + toString()
+}
+
+BusNetwork "1" *-- "*" Service
+BusNetwork "1" *-- "*" BusStop
+Service "*" o-- "*" BusStop
+
+@enduml
